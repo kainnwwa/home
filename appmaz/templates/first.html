@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Книги по издательствам</title>
 </head>
 <body>
-    {{sum_book}}
+    <h1>Количество книг в каждом издательстве</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Издательство</th>
+                <th>Количество книг</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for publisher in publishers %}
+            <tr>
+                <td>{{ publisher.name }}</td>
+                <td>{{ publisher.book_count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">Нет данных</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+        <h2>Общая статистика:</h2><br>
+        Всего издательств: {{ publishers|length }}<br>
+        Всего книг: {{ publishers|length|default:0 }}
+    </div>
 </body>
 </html>
