@@ -1,14 +1,17 @@
-from django.shortcuts import HttpResponse, render, get_object_or_404
-from .models import item
-from django.db.models import Count, F, Sum
+from django.shortcuts import render, get_object_or_404
+from .models import *
+from django.db.models import Count, F 
 
 def get_items(request):
     result = (
-           Item
-          .objects
-        .values('manufacturer')
+        Book
+        .objects
+        .values('publisher')
         .aggregate(
-            sum_book=Count(F('book'))
-            )
+            sum_book=Count(F('id')), 
+        )
     )
-    return render(request, 'first.html',{'manufacturers': result})
+
+    return render(request,
+              'first.html',
+              {'sum_book': result})
